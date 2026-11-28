@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQ Parfum — Hədiyyə Çarxı</title>
+</head>
+<body style="margin:0;padding:14px;background:#09090b;">
+  <div id="sq-wheel-wrap" style="max-width:960px;margin:0 auto;padding:20px 14px;background:#09090b;color:#f5f5f7;border-radius:18px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+    <style>
+      #sq-wheel-wrap * { box-sizing: border-box; }
+      #sq-wheel-wrap .sq-top { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 16px; background:#121216; border:1px solid rgba(212,175,55,0.28); border-radius:14px; }
+      #sq-wheel-wrap .sq-brand { display:flex; align-items:center; gap:10px; }
+      #sq-wheel-wrap .sq-logo { width:40px; height:40px; border-radius:10px; background:linear-gradient(135deg,#f3d678,#d4af37,#8f6f18); color:#09090b; font-weight:800; display:grid; place-items:center; }
+      #sq-wheel-wrap .sq-btn-gold { background:linear-gradient(135deg,#f3d678,#d4af37); color:#09090b; border:none; border-radius:10px; padding:9px 14px; font-weight:700; cursor:pointer; }
+      #sq-wheel-wrap .sq-btn-out { background:transparent; color:#f3d678; border:1px solid rgba(212,175,55,0.35); border-radius:10px; padding:8px 13px; font-weight:600; cursor:pointer; }
+      #sq-wheel-wrap .sq-btn-dark { background:#22222b; color:#f5f5f7; border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:8px 12px; font-weight:600; cursor:pointer; }
+      #sq-wheel-wrap .sq-hero { text-align:center; margin-top:22px; }
+      #sq-wheel-wrap .sq-hero h2 { color:#f3d678; margin:0 0 6px; font-size:26px; }
+      #sq-wheel-wrap .sq-hero p { color:#a1a1aa; margin:0; font-size:14px; }
+      #sq-wheel-wrap .sq-status { margin:14px auto 0; max-width:600px; padding:10px 14px; background:#121216; border:1px solid rgba(212,175,55,0.25); border-radius:12px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; font-size:13px; }
+      #sq-wheel-wrap .sq-badge { background:rgba(212,175,55,0.15); color:#f3d678; padding:4px 10px; border-radius:999px; font-weight:700; }
+      #sq-wheel-wrap .sq-stage-wrap { display:flex; flex-direction:column; align-items:center; margin-top:24px; }
+      #sq-wheel-wrap .sq-stage { position:relative; width:min(340px,82vw); height:min(340px,82vw); display:grid; place-items:center; }
+      #sq-wheel-wrap .sq-pointer { position:absolute; top:-11px; left:50%; transform:translateX(-50%); z-index:5; width:0; height:0; border-left:14px solid transparent; border-right:14px solid transparent; border-top:28px solid #f3d678; }
+      #sq-wheel-wrap canvas { width:100%; height:100%; border-radius:50%; box-shadow:0 0 0 5px #121216, 0 0 0 7px #d4af37, 0 14px 36px rgba(0,0,0,0.65); transition:transform 4.3s cubic-bezier(0.14,0.88,0.22,1); }
+      #sq-wheel-wrap .sq-spin-center { position:absolute; width:78px; height:78px; border-radius:50%; background:linear-gradient(145deg,#f3d678,#d4af37,#8f6f18); color:#09090b; font-weight:800; font-size:15px; border:none; z-index:4; cursor:pointer; }
+      #sq-wheel-wrap .sq-spin-center:disabled { opacity:0.45; cursor:not-allowed; }
+      #sq-wheel-wrap .sq-result { display:none; margin-top:18px; max-width:520px; width:100%; background:#121216; border:1px solid rgba(212,175,55,0.3); border-radius:14px; padding:16px; text-align:center; }
+      #sq-wheel-wrap .sq-result.show { display:block; }
+      #sq-wheel-wrap .sq-prize { font-size:20px; font-weight:800; color:#f3d678; margin:6px 0 12px; }
+      #sq-wheel-wrap .sq-code-row { margin-top:18px; max-width:520px; width:100%; display:flex; gap:8px; background:#121216; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,0.09); }
+      #sq-wheel-wrap input { background:#18181f; color:#f5f5f7; border:1px solid rgba(255,255,255,0.15); border-radius:9px; padding:9px 11px; font-size:14px; width:100%; }
+      #sq-wheel-wrap .sq-admin { display:none; margin-top:24px; background:#121216; border:1px solid rgba(212,175,55,0.3); border-radius:16px; padding:18px; }
+      #sq-wheel-wrap .sq-admin.open { display:block; }
+      #sq-wheel-wrap .sq-grid3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-top:10px; }
+      #sq-wheel-wrap .sq-formula { margin-top:12px; padding:10px 12px; background:rgba(212,175,55,0.12); border:1px solid rgba(212,175,55,0.28); border-radius:10px; color:#f3d678; font-weight:700; font-size:13px; }
+      #sq-wheel-wrap .sq-list { margin-top:12px; display:flex; flex-direction:column; gap:8px; }
+      #sq-wheel-wrap .sq-card { background:#18181f; border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:10px 12px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; font-size:13px; }
+    </style>
+
+    <div class="sq-top">
+      <div class="sq-brand">
+        <div class="sq-logo">SQ</div>
+        <div>
+          <div style="font-weight:700;color:#f3d678;font-size:15px;">SQ PARFUM</div>
+          <div style="font-size:11px;color:#a1a1aa;">Hədiyyə Çarxı</div>
+        </div>
+      </div>
+      <button class="sq-btn-out" id="sqAdminToggle">Admin</button>
+    </div>
+
+    <div class="sq-hero">
+      <h2>SQ Parfum Hədiyyə Çarxı</h2>
+      <p>Aldığınız ətir həcmlərinə uyğun fırlatma şansınızı sınayın.</p>
+      <div class="sq-status">
+        <span id="sqCustInfo">Şəxsi kodunuzu daxil edin</span>
+        <span class="sq-badge" id="sqSpinCount">Qalan şans: 0</span>
+      </div>
+    </div>
+
+    <div class="sq-stage-wrap">
+      <div class="sq-stage">
+        <div class="sq-pointer"></div>
+        <canvas id="sqCanvas" width="500" height="500"></canvas>
+        <button class="sq-spin-center" id="sqSpinBtn">Fırlat</button>
+      </div>
+
+      <div class="sq-result" id="sqResultBox">
+        <div style="font-size:12px;color:#a1a1aa;">Qazandığınız hədiyyə:</div>
+        <div class="sq-prize" id="sqWonText">—</div>
+        <button class="sq-btn-gold" id="sqWaBtn">WhatsApp ilə bildir</button>
+      </div>
+
+      <div class="sq-code-row">
+        <input type="text" id="sqCodeInput" placeholder="Kodunuz (məs: SQ-1024)" />
+        <button class="sq-btn-out" id="sqApplyBtn">Təsdiqlə</button>
+      </div>
+    </div>
+
+    <div class="sq-admin" id="sqAdminBox">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <strong style="color:#f3d678;font-size:16px;">Admin Panel (PIN: 1234)</strong>
+        <button class="sq-btn-dark" id="sqCloseAdmin">Bağla</button>
+      </div>
+
+      <div class="sq-grid3">
+        <div>
+          <label style="font-size:11px;color:#a1a1aa;">Müştəri adı</label>
+          <input type="text" id="sqNameInput" placeholder="Məs: Aysel" />
+        </div>
+        <div>
+          <label style="font-size:11px;color:#a1a1aa;">20 ml ədəd (1 şans)</label>
+          <input type="number" id="sqQ20" min="0" value="1" />
+        </div>
+        <div>
+          <label style="font-size:11px;color:#a1a1aa;">30 ml ədəd (2 şans)</label>
+          <input type="number" id="sqQ30" min="0" value="1" />
+        </div>
+        <div>
+          <label style="font-size:11px;color:#a1a1aa;">50 ml ədəd (3 şans)</label>
+          <input type="number" id="sqQ50" min="0" value="0" />
+        </div>
+      </div>
+
+      <div class="sq-formula" id="sqFormulaText">Hesablama: 1×20ml (1) + 1×30ml (2) = 3 şans</div>
+
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="sq-btn-gold" id="sqMakeCode">Kod və Link Yarat</button>
+      </div>
+
+      <div id="sqNewLinkWrap" style="display:none;margin-top:10px;" class="sq-card">
+        <span id="sqNewLinkText" style="color:#f3d678;word-break:break-all;"></span>
+        <button class="sq-btn-dark" id="sqCopyNewLink">Kopyala</button>
+      </div>
+
+      <div class="sq-list" id="sqCodesList"></div>
+      <div class="sq-list" id="sqWinnersList"></div>
+    </div>
+
+    <script>
+      (function () {
+        const KEY = "sq_github_wheel_v1";
+        const PRIZES = [
+          "5 ml Tester Hədiyyə",
+          "10% Endirim",
+          "Pulsuz Çatdırılma",
+          "15% Endirim",
+          "Hədiyyə Qutusu",
+          "20 ml Ətir Hədiyyə"
+        ];
+        const COLORS = ["#1b1811", "#2c2412", "#17171c", "#262010"];
+
+        let db = { codes: [], winners: [] };
+        try {
+          const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+          if (saved && Array.isArray(saved.codes)) db = saved;
+        } catch (e) {}
+
+        let active = null;
+        let spinning = false;
+        let angle = 0;
+        let lastPrize = "";
+        let lastLink = "";
+
+        function saveDb() {
+          try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {}
+        }
+
+        function draw() {
+          const c = document.getElementById("sqCanvas");
+          if (!c || !c.getContext) return;
+          const ctx = c.getContext("2d");
+          const n = PRIZES.length;
+          const arc = (Math.PI * 2) / n;
+          const r = c.width / 2 - 6;
+          ctx.clearRect(0, 0, c.width, c.height);
+          for (let i = 0; i < n; i++) {
+            ctx.beginPath();
+            ctx.moveTo(c.width / 2, c.height / 2);
+            ctx.arc(c.width / 2, c.height / 2, r, i * arc, (i + 1) * arc);
+            ctx.closePath();
+            ctx.fillStyle = COLORS[i % COLORS.length];
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = "rgba(212,175,55,0.45)";
+            ctx.stroke();
+
+            ctx.save();
+            ctx.translate(c.width / 2, c.height / 2);
+            ctx.rotate(i * arc + arc / 2);
+            ctx.textAlign = "right";
+            ctx.fillStyle = "#f3d678";
+            ctx.font = "600 15px sans-serif";
+            ctx.fillText(PRIZES[i], r - 18, 5);
+            ctx.restore();
+          }
+        }
+
+        function refreshStatus(msg) {
+          const info = document.getElementById("sqCustInfo");
+          const badge = document.getElementById("sqSpinCount");
+          const btn = document.getElementById("sqSpinBtn");
+          if (msg) {
+            info.textContent = msg;
+            badge.textContent = "Qalan şans: 0";
+            btn.disabled = true;
+            return;
+          }
+          if (!active) {
+            info.textContent = "Şəxsi kodunuzu daxil edin";
+            badge.textContent = "Qalan şans: 0";
+            btn.disabled = true;
+            return;
+          }
+          info.textContent = "Kod: " + active.code + (active.name ? " (" + active.name + ")" : "");
+          badge.textContent = "Qalan şans: " + active.left;
+          btn.disabled = spinning || active.left <= 0;
+        }
+
+        function applyCode(raw) {
+          const clean = (raw || "").trim().toUpperCase();
+          if (!clean) { active = null; refreshStatus(); return; }
+          const found = db.codes.find(x => x.code === clean);
+          if (!found) { active = null; refreshStatus("Kod tapılmadı: " + clean); return; }
+          active = found;
+          document.getElementById("sqCodeInput").value = found.code;
+          refreshStatus();
+        }
+
+        function calc() {
+          const q20 = Math.max(0, parseInt(document.getElementById("sqQ20").value || "0", 10));
+          const q30 = Math.max(0, parseInt(document.getElementById("sqQ30").value || "0", 10));
+          const q50 = Math.max(0, parseInt(document.getElementById("sqQ50").value || "0", 10));
+          const s20 = q20 * 1, s30 = q30 * 2, s50 = q50 * 3;
+          const sum = s20 + s30 + s50;
+          const parts = [];
+          if (q20) parts.push(q20 + "×20ml (" + s20 + ")");
+          if (q30) parts.push(q30 + "×30ml (" + s30 + ")");
+          if (q50) parts.push(q50 + "×50ml (" + s50 + ")");
+          document.getElementById("sqFormulaText").textContent = "Hesablama: " + (parts.join(" + ") || "0") + " = " + sum + " şans";
+          return sum;
+        }
+
+        function renderAdminLists() {
+          const cBox = document.getElementById("sqCodesList");
+          cBox.innerHTML = db.codes.map(c => {
+            const u = new URL(window.location.href);
+            u.searchParams.set("code", c.code);
+            return '<div class="sq-card"><div><strong>' + c.code + '</strong> ' + (c.name || "") + ' • Qalan: ' + c.left + '/' + c.total + '</div><button class="sq-btn-dark" onclick="navigator.clipboard&&navigator.clipboard.writeText(\'' + u.toString() + '\')">Linki kopyala</button></div>';
+          }).join("");
+
+          const wBox = document.getElementById("sqWinnersList");
+          wBox.innerHTML = db.winners.map(w => '<div class="sq-card"><div><strong style="color:#f3d678;">' + w.prize + '</strong> • ' + w.code + '</div><span style="color:#a1a1aa;font-size:12px;">' + w.time + '</span></div>').join("");
+        }
+
+        document.getElementById("sqSpinBtn").addEventListener("click", function () {
+          if (spinning || !active || active.left <= 0) return;
+          spinning = true;
+          refreshStatus();
+          const idx = Math.floor(Math.random() * PRIZES.length);
+          const prize = PRIZES[idx];
+          const slice = 360 / PRIZES.length;
+          const center = idx * slice + slice / 2;
+          const target = (360 - ((center - 90 + 360) % 360)) % 360;
+          const mod = ((angle % 360) + 360) % 360;
+          let diff = target - mod;
+          if (diff < 0) diff += 360;
+          angle += 6 * 360 + diff;
+          document.getElementById("sqCanvas").style.transform = "rotate(" + angle + "deg)";
+
+          setTimeout(function () {
+            active.left = Math.max(0, active.left - 1);
+            lastPrize = prize;
+            db.winners.unshift({ code: active.code, prize: prize, time: new Date().toLocaleString("az-AZ") });
+            saveDb();
+            document.getElementById("sqWonText").textContent = prize;
+            document.getElementById("sqResultBox").classList.add("show");
+            spinning = false;
+            refreshStatus();
+            renderAdminLists();
+          }, 4350);
+        });
+
+        document.getElementById("sqApplyBtn").addEventListener("click", function () {
+          applyCode(document.getElementById("sqCodeInput").value);
+        });
+
+        document.getElementById("sqWaBtn").addEventListener("click", function () {
+          if (!lastPrize) return;
+          const t = encodeURIComponent("Salam SQ Parfum! Çarxdan \"" + lastPrize + "\" qazandım (Kod: " + (active ? active.code : "") + ").");
+          window.open("https://wa.me/?text=" + t, "_blank");
+        });
+
+        document.getElementById("sqAdminToggle").addEventListener("click", function () {
+          const box = document.getElementById("sqAdminBox");
+          if (box.classList.contains("open")) { box.classList.remove("open"); return; }
+          const pin = prompt("Admin PIN kodunu daxil edin:");
+          if (pin === "1234") {
+            box.classList.add("open");
+            calc();
+            renderAdminLists();
+          }
+        });
+
+        document.getElementById("sqCloseAdmin").addEventListener("click", function () {
+          document.getElementById("sqAdminBox").classList.remove("open");
+        });
+
+        ["sqQ20", "sqQ30", "sqQ50"].forEach(function (id) {
+          document.getElementById(id).addEventListener("input", calc);
+        });
+
+        document.getElementById("sqMakeCode").addEventListener("click", function () {
+          const sum = calc();
+          if (sum <= 0) return;
+          const code = "SQ-" + Math.floor(1000 + Math.random() * 9000);
+          const name = document.getElementById("sqNameInput").value.trim();
+          db.codes.unshift({ code: code, name: name, total: sum, left: sum });
+          saveDb();
+          const u = new URL(window.location.href);
+          u.searchParams.set("code", code);
+          lastLink = u.toString();
+          document.getElementById("sqNewLinkText").textContent = lastLink;
+          document.getElementById("sqNewLinkWrap").style.display = "flex";
+          document.getElementById("sqNameInput").value = "";
+          renderAdminLists();
+        });
+
+        document.getElementById("sqCopyNewLink").addEventListener("click", function () {
+          if (lastLink && navigator.clipboard) navigator.clipboard.writeText(lastLink);
+        });
+
+        draw();
+        const qCode = new URLSearchParams(window.location.search).get("code");
+        if (qCode) applyCode(qCode); else refreshStatus();
+      })();
+    </script>
+  </div>
+</body>
+</html>
